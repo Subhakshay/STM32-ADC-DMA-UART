@@ -1,0 +1,17 @@
+nvic: IRQControllers.NVIC @ sysbus 0xE000E000
+
+cpu: CPU.CortexM @ sysbus
+    cpuType: "cortex-m4"
+    nvic: nvic
+
+flash: Memory.MappedMemory @ sysbus 0x08000000
+    size: 0x80000
+
+sram: Memory.MappedMemory @ sysbus 0x20000000
+    size: 0x20000
+
+usart1: UART.STM32_UART @ sysbus <0x40011000, +0x100>
+    -> nvic@37
+
+adc1: Analog.STM32_ADC @ sysbus <0x40012000, +0x100>
+    IRQ -> nvic@18

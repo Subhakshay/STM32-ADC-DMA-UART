@@ -1,0 +1,11 @@
+:name: STM32F411 Blackpill Simulation
+
+mach create "stm32f411"
+
+# Load the hardware from the separate file
+machine LoadPlatformDescription @D:\Assignments\STM32_Assignment\platform.repl
+
+showAnalyzer sysbus.usart1
+sysbus LoadELF @D:\Assignments\STM32_Assignment\firmware.elf
+
+start
